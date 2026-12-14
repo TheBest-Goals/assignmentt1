@@ -20,6 +20,17 @@ func (b *BankAccount) Deposit(amount float64) error{
 	return nil
 }
 
+func WithDraw(b *BankAccount, amount float64) error{
+	if amount <= 0 {
+		return fmt.Errorf("withdraw amount should be higher than 0", amount)
+	}
+	if amount > b.Balance {
+		return fmt.Errorf("amount must be greater than the balance", amount, b.Balance)
+	}
+	b.Balance -= amount
+	b.Transactions = append(b.Transactions, fmt.Sprintf("Withdrew: %.2f", amount))
+	return nil
+}
 
 
 
