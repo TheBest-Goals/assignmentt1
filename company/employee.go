@@ -1,8 +1,7 @@
 	package company
 
 	import(
-		"fmt"
-
+	"fmt"
 	)
 
 	type Employee interface{
@@ -39,3 +38,9 @@
 		c.employees[id] = e
 		return nil
 	}
+
+	func(c *Company) ListEmployees(e Employee){
+		for _, e := range c.employees{
+			fmt.Printf(e.GetDetails())
+		}
+	}	
