@@ -1,6 +1,7 @@
 	package company
 
 	import(
+		"fmt"
 
 	)
 
@@ -29,4 +30,12 @@
 		return &Company{
 			employees: make(map[uint64]Employee),
 		}	
+	}
+
+	func(c *Company) AddEmployee(id uint64, e Employee) error {
+		if _, exists := c.employees[id]; exists{
+			return fmt.Errorf("the ID already exists", id)
+		}
+		c.employees[id] = e
+		return nil
 	}
