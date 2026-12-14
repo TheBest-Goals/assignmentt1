@@ -40,3 +40,16 @@ func (l *Library) BorrowBook(id string, b Book) error{
 	l.books[id] = b
 	return nil
 }
+
+func (l *Library) ReturnBook(id string) error{
+	book, exists := l.books[id]
+	if !exists{
+		return fmt.Errorf("book not found", id)
+	}
+	if !book.IsBorrowed{
+		return errors.New("book is not borrowed")
+	}
+	book.IsBorrowed = false
+	l.books[id] = book
+	return nil
+}
