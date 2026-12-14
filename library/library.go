@@ -2,6 +2,7 @@ package library
 
 import (
 	"fmt"
+	"errors"
 )
 type Book struct {
 	ID string
@@ -24,5 +25,18 @@ func (k *Library) AddBook(b Book) error{
 		return fmt.Errorf("book with this ID already exists", b.ID)
 	}
 	k.books[b.ID] = b
+	return nil
+}
+
+func (l *Library) BorrowBook(id string, b Book) error{
+	b, exists := l.books[id]
+	if !exists{
+		return fmt.Errorf("book with this id not found", id)
+	}
+	if b.IsBorrowed{
+		return errors.New("book borrowed")
+	}
+	b.IsBorrowed = true
+	l.books[id] = b
 	return nil
 }
