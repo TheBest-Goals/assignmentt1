@@ -24,7 +24,7 @@ func NewLibrary() *Library{
 
 func (k *Library) AddBook(b Book) error{
 	if _, exists := k.books[b.ID]; exists{
-		return fmt.Errorf("book with this ID already exists", b.ID)
+		return fmt.Errorf("book with this ID %s already exists", b.ID)
 	}
 	k.books[b.ID] = b
 	return nil
@@ -33,7 +33,7 @@ func (k *Library) AddBook(b Book) error{
 func (l *Library) BorrowBook(id string) error{
 	b, exists := l.books[id]
 	if !exists{
-		return fmt.Errorf("book with this id not found", id)
+		return fmt.Errorf("book with this ID %s not found", id)
 	}
 	if b.IsBorrowed{
 		return errors.New("book borrowed")
@@ -46,7 +46,7 @@ func (l *Library) BorrowBook(id string) error{
 func (l *Library) ReturnBook(id string) error{
 	book, exists := l.books[id]
 	if !exists{
-		return fmt.Errorf("book not found", id)
+		return fmt.Errorf("book with ID %s not found", id)
 	}
 	if !book.IsBorrowed{
 		return errors.New("book is not borrowed")
@@ -121,7 +121,12 @@ func RunMenu(lib *Library) {
 			}
 
 		case "4":
-			for _, b := range lib.ListAvailableBooks() {
+			books := lib.ListAvailableBooks()
+			if len(books) == 0 {
+				fmt.Println("No available books.")
+				continue
+			}
+			for _, b := range books {
 				fmt.Println(b.ID, b.Title, b.Author)
 			}
 
