@@ -1,6 +1,7 @@
 package shapes
 
 import(
+	"fmt"
 	"math"
 )
 
@@ -35,28 +36,42 @@ func (c Circle) Perimeter() float64{
 }
 
 type Square struct {
-	side float64
+	Side float64
 }
-
+	
 func (sq Square) Area() float64{
-	return sq.side * sq.side
+	return sq.Side * sq.Side
 }
 
 func(sq Square) Perimeter() float64{
-	return 4 * sq.side
+	return 4 * sq.Side
 }
 
 type Triangle struct{
-	sidea float64
-	sideb float64
-	sidec float64
+	SideA float64
+	SideB float64
+	SideC float64
 }
 
 func (t Triangle) Perimeter() float64{
-	return t.sidea + t.sideb+ t.sidec
+	return t.SideA + t.SideB + t.SideC
 }
 
 func(t Triangle) Area() float64{
 	s := t.Perimeter()/2
-	return math.Sqrt(s* (s - t.sidea)*(s - t.sideb)*(s - t.sidec))
+	return math.Sqrt(s* (s - t.SideA)*(s - t.SideB)*(s - t.SideC))
 }
+
+func RunShapes(){
+	list := []Shape{
+		Rectangle{Width: 3, Height: 4},
+		Circle{Radius: 1},
+		Square{Side: 2},
+		Triangle{SideA: 3, SideB: 4, SideC: 5},
+	}
+	
+	for _, sh := range list{
+		fmt.Printf("%T\narea: %.2f\nperimeter: %.2f\n\n", sh, sh.Area(), sh.Perimeter())
+	}
+}
+
