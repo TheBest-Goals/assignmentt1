@@ -3,11 +3,13 @@ package library
 import (
 	"fmt"
 	"errors"
+	"bufio"
+	"os"
 )
 type Book struct {
 	ID string
 	Title string
-	author string
+	Author string
 	IsBorrowed bool
 }
 type Library struct{
@@ -28,7 +30,7 @@ func (k *Library) AddBook(b Book) error{
 	return nil
 }
 
-func (l *Library) BorrowBook(id string, b Book) error{
+func (l *Library) BorrowBook(id string) error{
 	b, exists := l.books[id]
 	if !exists{
 		return fmt.Errorf("book with this id not found", id)
@@ -64,3 +66,67 @@ func (l *Library) ListAvailableBooks() []Book {
 	return avaible
 }
 
+
+func RunMenu(lib *Library) {
+	reader := bufio.NewScanner(os.Stdin)
+
+	for {
+		fmt.Println("\n1. Add book  2. Borrow  3. Return  4. List available  0. Back")
+		fmt.Print("> ")
+		reader.Scan()
+		choice := reader.Text()
+
+		switch choice {
+		case "1":
+			fmt.Print("ID: ")
+			reader.Scan()
+			id := reader.Text()
+
+			fmt.Print("Title: ")
+			reader.Scan()
+			title := reader.Text()
+
+			fmt.Print("Author: ")
+			reader.Scan()
+			author := reader.Text()
+
+			err := lib.AddBook(Book{ID: id, Title: title, Author: author})
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book added.")
+			}
+
+		case "2":
+			fmt.Print("ID: ")
+			reader.Scan()
+			id := reader.Text()
+
+			err := lib.BorrowBook(id)
+			if err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book borrowed.")
+			}
+
+		case "3":
+			fmt.Print("ID: ")
+			reader.Scan()
+			id := reader.Text()
+
+			if err := lib.ReturnBook(id); err != nil {
+				fmt.Println("Error:", err)
+			} else {
+				fmt.Println("Book returned.")
+			}
+
+		case "4":
+			for _, b := range lib.ListAvailableBooks() {
+				fmt.Println(b.ID, b.Title, b.Author)
+			}
+
+		case "0":
+			return
+		}
+	}
+}
